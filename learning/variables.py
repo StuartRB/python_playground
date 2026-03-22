@@ -1,3 +1,6 @@
+from learning.constants import VERSION
+from learning.functions import print_date_time, greet, add
+
 item = 'Banana'
 Item = "Apple"
 item_name = 'Orange'
@@ -84,3 +87,43 @@ def get_people():
 
 for name, age, species in get_people():
     print(name, species)
+
+# type annotations
+name: str = 'Stu'
+
+# constant convention
+print(VERSION)
+
+print_date_time()
+
+greet("Stu")
+
+print(add(1.0, 4.5))
+
+class Car:
+    def __init__(self, make: str, model: str, year: int) :
+        self.make = make
+        self.model = model
+        self.year = year
+
+    def drive(self, driver: str):
+        print(driver, "is driving the", self.make, self.model)
+
+    def get_info(self):
+        print(self.make, self.model, self.year)
+
+    def __str__(self):
+        return f"{self.make} {self.model} {self.year}"
+
+truck: Car = Car('Mercedes', 'GLB', '2023')
+print(truck.make)
+print(truck.model)
+print(truck.year)
+
+truck.drive('Stu')
+truck.get_info()
+
+# dunder methods (double underscore)
+# think of overriding toString() on a java class
+
+print(truck)
